@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { items } from "@/lib/items";
+import { lessonText } from "@/lib/lessons";
 import { Lesson } from "@/components/views";
 
 const find = async params => {
@@ -12,5 +13,5 @@ export async function generateMetadata({ params }) {
 export default async function Page({ params }) {
   const lesson = await find(params);
   if (!lesson) notFound();
-  return <Lesson key={lesson.id} id={lesson.id} />;
+  return <Lesson key={lesson.id} id={lesson.id} text={lessonText[lesson.id]} />;
 }

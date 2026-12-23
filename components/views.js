@@ -38,8 +38,8 @@ const missed = s => s.days.filter(d => d.date < s.today).flatMap(d => d.ids)
 export function Dashboard() {
   const s = useStore(), n = allIds.filter(s.isDone).length;
   const i = s.days.findIndex(d => d.date === s.today), day = s.days[i], late = missed(s);
-  // What to do now: a due redo, then today's work, then missed work, then whatever comes next.
-  const next = items[[...s.due, ...(day?.ids || []), ...late, ...s.days.flatMap(d => d.ids)]
+  // What to do now: a due redo, then today's work, then missed work, then the rest of the plan, then extra lessons.
+  const next = items[[...s.due, ...(day?.ids || []), ...late, ...s.days.flatMap(d => d.ids), ...allIds]
     .find(id => s.due.includes(id) || !s.isDone(id))];
   return <>
     <section className="hero">
@@ -127,8 +127,22 @@ export function Review() {
   </>;
 }
 
-export function Lesson({ id }) {
-  const s = useStore(), l = items[id], done = s.isDone(id), { redoOn } = s.get(id), [copied, setCopied] = useState("Copy");
+// A piece of code with its explanation underneath.
+function Example({ title, code, explain }) {
+  const [copied, setCopied] = useState("Copy");
+  return (
+    <section>
+      <div className="head"><h2>{title}</h2><button className="btn" aria-label={"Copy code: " + title} onClick={() =>
+        navigator.clipboard.writeText(code).then(() => setCopied("Copied"), () => setCopied("Select and copy"))}>{copied}</button></div>
+      <pre tabIndex={0}><code>{code}</code></pre>
+      <div className="explain"><h3>What's happening</h3><ul>{explain.map(x => <li key={x}>{rich(x)}</li>)}</ul></div>
+    </section>
+  );
+}
+
+export function Lesson({ id, text }) {
+  const s = useStore(), l = { ...items[id], ...text }, done = s.isDone(id), { redoOn } = s.get(id);
+  const examples = [...(l.code ? [{ title: "Code", code: l.code, explain: l.explain }] : []), ...l.examples];
   const ids = idsOf(l.track), next = items[ids[ids.indexOf(id) + 1]];
   return (
     <article className="lesson split">
@@ -139,12 +153,15 @@ export function Lesson({ id }) {
       <LessonNotes lesson={id} />
       <div>
       <p className="idea">{rich(l.idea)}</p>
-      <ul>{l.points.map(p => <li key={p}>{rich(p)}</li>)}</ul>
-      {l.code && <><div className="head"><h2>Code</h2><button className="btn" onClick={() =>
-        navigator.clipboard.writeText(l.code).then(() => setCopied("Copied"), () => setCopied("Select and copy"))}>{copied}</button></div>
-        <pre tabIndex={0}><code>{l.code}</code></pre></>}
-      <h2>Common mistake</h2><p>{rich(l.trap)}</p>
-      <h2>Try it</h2><p>{rich(l.tryit)}</p>
+      <div className="pair">
+        <section><h2>In detail</h2>{l.detail.map(p => <p key={p}>{rich(p)}</p>)}</section>
+        <section><h2>Key points</h2><ul>{l.points.map(p => <li key={p}>{rich(p)}</li>)}</ul></section>
+      </div>
+      <div className="pair">{examples.map(x => <Example key={x.title} {...x} />)}</div>
+      <div className="pair">
+        <section><h2>Common mistake</h2><p>{rich(l.trap)}</p></section>
+        <section><h2>Try it</h2><p>{rich(l.tryit)}</p></section>
+      </div>
       <h2>Interview questions</h2><p className="sub">Answer aloud first, then open.</p>
       {l.qa.map(([q, a]) => <details key={q}><summary>{rich(q)}</summary><p>{rich(a)}</p></details>)}
       <div className="chips">

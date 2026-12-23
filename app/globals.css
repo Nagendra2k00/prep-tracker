@@ -51,8 +51,10 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
 code{background:var(--raised);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
 pre{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:8px;overflow-x:auto;margin:0;line-height:1.5}pre code{background:none;padding:0;overflow-wrap:normal}
-.lesson{max-width:700px}.lesson li{margin-bottom:6px}.lesson ul{padding-left:20px}.back{color:var(--dim)}.back+h1{margin-top:10px}
+.lesson li{margin-bottom:6px}.lesson ul{padding-left:20px}.back{color:var(--dim)}.back+h1{margin-top:10px}
 .idea{font-size:19px;line-height:1.45}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:8px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:0 40px}.pair>section:nth-child(odd):last-child{grid-column:1/-1}
+.explain{border-left:3px solid var(--sage);padding:2px 0 2px 16px;margin-top:14px}.explain h3{font-size:15px;margin:0 0 6px;color:var(--neon)}.explain ul{margin:0}
 details{border-bottom:1px solid var(--line)}summary{padding:12px 0;font-weight:600;cursor:pointer}details p{margin:0 0 14px}
 textarea,input{width:100%;background:var(--black);border:1.5px solid var(--sage);border-radius:8px;padding:12px}textarea{min-height:120px}
 .note{white-space:pre-wrap;overflow-wrap:anywhere}

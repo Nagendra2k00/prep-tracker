@@ -1,7 +1,10 @@
-.shell>main:has(.split){max-width:1120px}
+/* Lessons use the full width. The notes column appears only once there is a note, or one is being written. */
+.shell>main:has(.split){max-width:none}
 .lesson.split{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:auto 1fr;gap:0 48px;align-items:start}
 .split>*{grid-column:1}
 .split>.rail{grid-column:2;grid-row:1/span 2;position:sticky;top:36px;max-height:calc(100dvh - 60px);overflow-y:auto;padding:4px 10px 20px 4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+@media(min-width:1081px){.split:not(:has(.editor,.stickies))>div:last-child{grid-column:1/-1}
+.split:not(:has(.editor,.stickies))>.rail{grid-row:1;position:static}}
 .take{width:100%;text-align:left;border:1.5px solid var(--line);background:var(--panel);color:var(--dim);border-radius:10px;padding:12px 14px;min-height:48px}
 .take:hover{border-color:var(--sage)}
 .c0{--paper:#39FF88}.c1{--paper:#a9c79f}.c2{--paper:#eef5ea}.c3{--paper:#6D8F63}
